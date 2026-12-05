@@ -105,8 +105,9 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-sm px-6 py-4 font-display text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-all duration-300 ease-premium;
-    min-height: 52px;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-display text-[0.9rem] font-semibold tracking-[-0.01em] transition-all duration-300 ease-premium;
+    min-height: 48px;
+    text-transform: none;
   }
 
   .btn-primary {

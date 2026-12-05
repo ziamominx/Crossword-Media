@@ -19,3 +19,7 @@ next-env.d.ts
 
 # cloud attachments from the brief
 .cloud-attachments
+
+# vercel
+.vercel
+.env*

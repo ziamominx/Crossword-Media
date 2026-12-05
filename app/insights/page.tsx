@@ -95,7 +95,7 @@ export default function InsightsPage() {
               </p>
             </div>
             <div className="mt-8">
-              <InsightsBrowser />
+              <InsightsBrowser excludeSlug={featured.slug} />
             </div>
           </div>
         </div>

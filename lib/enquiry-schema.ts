@@ -75,5 +75,5 @@ export type Lead = EnquiryInput & {
   status: LeadStatus;
   source: string;
   notified: boolean;
-  storedIn: "file" | "supabase";
+  storedIn: "file" | "supabase" | "ephemeral";
 };

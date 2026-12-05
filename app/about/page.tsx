@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Plus, Quote } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Handshake,
+  Megaphone,
+  Plus,
+  Quote,
+  Sparkles,
+  Target,
+  Users,
+} from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
@@ -16,6 +26,8 @@ export const metadata: Metadata = buildMetadata({
     "Crossword Media is an integrated media and brand solutions company. Learn about our vision, mission, beliefs and how our three capabilities connect.",
   path: "/about",
 });
+
+const beliefIcons = [Sparkles, Target, Megaphone, Handshake, Users];
 
 const beliefs = [
   {
@@ -139,36 +151,51 @@ export default function AboutPage() {
       {/* Vision & mission */}
       <section className="section bg-mist">
         <div className="shell">
-          <div className="grid gap-px border border-ink/10 bg-ink/10 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             {[
               {
                 label: "Our vision",
                 number: "01",
                 title: "Meaningful connections between brands and audiences.",
                 body: "To create meaningful connections between brands and audiences through evolving media opportunities and innovative communication solutions.",
+                image: "/images/visuals/hero-terminal.jpg",
+                imageAlt:
+                  "A glass railway terminal at dusk with an illuminated digital advertising totem",
               },
               {
                 label: "Our mission",
                 number: "02",
                 title: "Bring the right platforms together.",
                 body: "To bring together media platforms, creativity, content and strategic partnerships to help businesses communicate effectively and build stronger brand visibility.",
+                image: "/images/visuals/strip-award.jpg",
+                imageAlt: "A golden trophy on a spotlit awards stage",
               },
             ].map((item, index) => (
               <Reveal key={item.label} delay={((index % 2) + 1) as 1 | 2}>
-                <div className="flex h-full flex-col bg-mist p-8 md:p-12">
-                  <div className="flex items-center justify-between">
-                    <p className="eyebrow text-navy/50">{item.label}</p>
-                    <span className="font-display text-[0.66rem] tracking-[0.2em] text-brand-yellow">
-                      {item.number}
-                    </span>
+                <article className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[16px] border border-white/10 p-8 transition-[transform,border-color] duration-500 ease-premium hover:-translate-y-1 hover:border-brand-yellow/50 md:p-10">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    fill
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    className="object-cover transition-transform duration-[1500ms] ease-premium group-hover:scale-[1.06]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/80 to-navy-deep/25" />
+                  <div className="relative">
+                    <div className="flex items-center justify-between">
+                      <p className="eyebrow text-brand-yellow">{item.label}</p>
+                      <span className="font-display text-[0.66rem] tracking-[0.2em] text-white/40">
+                        {item.number}
+                      </span>
+                    </div>
+                    <h2 className="mt-5 font-logo text-[1.4rem] font-extrabold leading-snug tracking-[-0.02em] text-white md:text-[1.7rem]">
+                      {item.title}
+                    </h2>
+                    <p className="mt-3 max-w-md text-[0.92rem] leading-relaxed text-white/65">
+                      {item.body}
+                    </p>
                   </div>
-                  <h2 className="mt-8 font-display text-[1.5rem] font-medium leading-snug tracking-[-0.02em] text-navy md:text-[1.85rem]">
-                    {item.title}
-                  </h2>
-                  <p className="mt-4 max-w-md text-[0.94rem] leading-relaxed text-ink/60">
-                    {item.body}
-                  </p>
-                </div>
+                </article>
               </Reveal>
             ))}
           </div>
@@ -202,24 +229,33 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-8">
-              <ul className="divide-y divide-white/10 border-y border-white/10">
-                {beliefs.map((belief, index) => (
-                  <Reveal key={belief.title} delay={((index % 4) + 1) as 1 | 2 | 3 | 4}>
-                    <li className="group flex gap-6 py-7 transition-colors duration-500 hover:bg-white/[0.03]">
-                      <span className="mt-1 font-display text-[0.66rem] tracking-[0.2em] text-brand-yellow">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <h3 className="font-display text-[1.15rem] font-medium leading-snug tracking-[-0.01em] text-white md:text-[1.3rem]">
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {beliefs.map((belief, index) => {
+                  const Icon = beliefIcons[index] ?? Sparkles;
+                  return (
+                    <Reveal
+                      key={belief.title}
+                      delay={((index % 4) + 1) as 1 | 2 | 3 | 4}
+                    >
+                      <li className="group flex h-full flex-col rounded-[14px] border border-white/10 bg-white/[0.02] p-6 transition-[transform,border-color,background-color] duration-500 ease-premium hover:-translate-y-1 hover:border-brand-yellow/50 hover:bg-white/[0.05]">
+                        <div className="flex items-center justify-between">
+                          <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand-yellow/60 text-brand-yellow transition-colors duration-500 group-hover:bg-brand-yellow group-hover:text-navy">
+                            <Icon className="h-5 w-5" strokeWidth={1.6} />
+                          </span>
+                          <span className="font-display text-[0.62rem] tracking-[0.2em] text-white/30">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+                        <h3 className="mt-5 font-display text-[1.05rem] font-medium leading-snug tracking-[-0.01em] text-white md:text-[1.15rem]">
                           {belief.title}
                         </h3>
-                        <p className="mt-2 max-w-xl text-[0.9rem] leading-relaxed text-white/50">
+                        <p className="mt-2 text-[0.86rem] leading-relaxed text-white/50">
                           {belief.body}
                         </p>
-                      </div>
-                    </li>
-                  </Reveal>
-                ))}
+                      </li>
+                    </Reveal>
+                  );
+                })}
               </ul>
             </div>
           </div>

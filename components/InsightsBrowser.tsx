@@ -6,13 +6,14 @@ import { articles, insightCategories } from "@/content/insights";
 import { ArticleCard } from "@/components/ArticleCard";
 import { cn } from "@/lib/utils";
 
-export function InsightsBrowser() {
+export function InsightsBrowser({ excludeSlug }: { excludeSlug?: string }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return articles.filter((article) => {
+      if (excludeSlug && article.slug === excludeSlug) return false;
       const inCategory = category === "All" || article.category === category;
       const matches =
         !q ||
@@ -21,7 +22,7 @@ export function InsightsBrowser() {
         article.category.toLowerCase().includes(q);
       return inCategory && matches;
     });
-  }, [query, category]);
+  }, [query, category, excludeSlug]);
 
   return (
     <div>

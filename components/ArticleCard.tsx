@@ -12,7 +12,7 @@ export function ArticleCard({
   featured?: boolean;
 }) {
   return (
-    <article className="group relative flex h-full flex-col">
+    <article className="group relative flex h-full flex-col transition-transform duration-500 ease-premium hover:-translate-y-1.5">
       <Link
         href={`/insights/${article.slug}`}
         className="absolute inset-0 z-20"
@@ -42,7 +42,7 @@ export function ArticleCard({
           <span>{article.readingTime}</span>
         </div>
         <h3
-          className={`mt-3 font-display font-medium leading-snug tracking-[-0.015em] text-navy transition-colors group-hover:text-navy/70 ${
+          className={`mt-3 font-display font-medium leading-snug tracking-[-0.015em] text-navy transition-colors group-hover:text-brand-yellow ${
             featured ? "text-[1.5rem] md:text-[1.9rem]" : "text-[1.15rem]"
           }`}
         >

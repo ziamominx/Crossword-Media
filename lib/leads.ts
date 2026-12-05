@@ -122,7 +122,15 @@ export async function saveLead(
   if (lead.storedIn === "file") {
     const existing = await readLocal();
     existing.unshift(lead);
-    await writeLocal(existing);
+    try {
+      await writeLocal(existing);
+    } catch (error) {
+      // Serverless hosts (Vercel, Netlify) expose a read-only filesystem, so the
+      // local store cannot be written. Keep the enquiry flowing (email + admin
+      // response) and flag that it was not persisted.
+      console.error("[leads] Local store is not writable; lead not persisted", error);
+      lead.storedIn = "ephemeral";
+    }
   }
 
   return lead;
@@ -167,7 +175,12 @@ export async function updateLeadStatus(id: string, status: LeadStatus) {
   const index = leads.findIndex((lead) => lead.id === id);
   if (index === -1) return false;
   leads[index] = { ...leads[index], status };
-  await writeLocal(leads);
+  try {
+    await writeLocal(leads);
+  } catch (error) {
+    console.error("[leads] Local store is not writable; status not saved", error);
+    return false;
+  }
   return true;
 }
 

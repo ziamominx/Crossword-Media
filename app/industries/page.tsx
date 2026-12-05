@@ -5,6 +5,7 @@ import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
+import { IndustryTiles } from "@/components/IndustryTiles";
 import { ContentIcon } from "@/components/icons";
 import { industries } from "@/content/industries";
 import { findServiceByName, servicePath } from "@/content/services";
@@ -38,6 +39,8 @@ export default function IndustriesPage() {
         crumbs={[{ name: "Industries", path: "/industries" }]}
         cta="Discuss your sector"
       />
+
+      <IndustryTiles />
 
       <section className="border-b border-ink/10 bg-white py-14">
         <div className="shell grid gap-8 md:grid-cols-12 md:items-end">

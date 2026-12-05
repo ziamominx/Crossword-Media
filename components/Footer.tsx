@@ -160,9 +160,6 @@ export function Footer() {
             © {year} {site.legalName}. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
-            <span className="hidden text-[0.7rem] uppercase tracking-[0.2em] text-white/25 sm:inline">
-              {site.tagline}
-            </span>
             <BackToTop />
           </div>
         </div>

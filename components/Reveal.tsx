@@ -27,7 +27,9 @@ export function Reveal({
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          // Reveal normally; if the reader jumped past this point (anchor link,
+          // restored scroll), show it immediately rather than leaving it hidden.
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
             setVisible(true);
             observer.unobserve(entry.target);
           }

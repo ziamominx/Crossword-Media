@@ -109,6 +109,8 @@ lib/
 public/
   images/                     Cinematic photography generated for this build
   brand/                      The three supplied brand visuals (vertical pages)
+  sponsors/                   Supplied partner logos (Prince Pipes)
+  videos/                     Sponsor film used in the homepage spotlight
 ```
 
 ### Design system

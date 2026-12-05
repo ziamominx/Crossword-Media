@@ -131,7 +131,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="btn-primary hidden !px-5 !py-3 text-[0.68rem] sm:inline-flex"
+            className="btn-primary hidden !px-5 !py-3 text-[0.8rem] sm:inline-flex"
             onClick={() => track("contact_cta_click", { location: "navbar" })}
           >
             Let&apos;s talk

@@ -78,7 +78,7 @@ export default function ServicesPage() {
           <div className="mt-16 space-y-6">
             {verticals.map((vertical, index) => (
               <Reveal key={vertical.slug} delay={((index % 3) + 1) as 1 | 2 | 3}>
-                <article className="group relative grid overflow-hidden border border-ink/10 bg-white transition-colors duration-500 hover:border-navy/25 lg:grid-cols-12">
+                <article className="group relative grid overflow-hidden border border-ink/10 bg-white transition-[transform,border-color,box-shadow] duration-500 ease-premium hover:-translate-y-1 hover:border-brand-yellow/50 hover:shadow-lift lg:grid-cols-12">
                   <Link
                     href={vertical.path}
                     className="absolute inset-0 z-20"
@@ -90,7 +90,7 @@ export default function ServicesPage() {
                       alt={vertical.cardImageAlt}
                       fill
                       sizes="(min-width: 1024px) 42vw, 100vw"
-                      className="object-cover transition-transform duration-[1200ms] ease-premium group-hover:scale-[1.04]"
+                      className="object-cover transition-transform duration-[1400ms] ease-premium group-hover:scale-[1.07]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent" />
                     <span className="absolute left-5 top-5 font-display text-[0.68rem] tracking-[0.22em] text-brand-yellow">
@@ -108,8 +108,8 @@ export default function ServicesPage() {
                           {vertical.tagline}
                         </p>
                       </div>
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-ink/15 transition-all duration-300 group-hover:border-brand-yellow group-hover:bg-brand-yellow">
-                        <ArrowUpRight className="h-4 w-4 text-navy" />
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/15 transition-all duration-500 ease-premium group-hover:border-brand-yellow group-hover:bg-brand-yellow">
+                        <ArrowUpRight className="h-4 w-4 text-navy transition-transform duration-500 ease-premium group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
                     </div>
 

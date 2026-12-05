@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  ClipboardList,
   Clock,
   Mail,
   MapPin,
   MessageCircle,
+  MessagesSquare,
   Phone,
+  Route,
   ShieldCheck,
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
@@ -81,6 +84,8 @@ export default async function ContactPage({
         }
         accent="a conversation."
         description="Tell us about your brand, campaign or business requirements. Our team can explore the right media and brand solutions for your objectives."
+        image="/images/pr-studio.jpg"
+        imageAlt="A warm, cinematic podcast studio prepared for a recorded conversation"
         crumbs={[{ name: "Contact", path: "/contact" }]}
         size="compact"
       />
@@ -202,21 +207,41 @@ export default async function ContactPage({
                 <p className="font-display text-[0.64rem] uppercase tracking-[0.2em] text-ink/40">
                   What happens next
                 </p>
-                <ol className="mt-5 space-y-4">
+                <ol className="mt-6 space-y-5">
                   {[
-                    "We review the brief and the markets involved.",
-                    "A member of the team responds with questions or a direction.",
-                    "If it fits, we shape a recommendation and a plan.",
-                  ].map((step, index) => (
-                    <li key={step} className="flex gap-4">
-                      <span className="font-display text-[0.66rem] tracking-[0.18em] text-brand-yellow">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="text-[0.86rem] leading-relaxed text-ink/60">
-                        {step}
-                      </span>
-                    </li>
-                  ))}
+                    {
+                      label: "Review",
+                      text: "We read the brief and the markets involved.",
+                      icon: ClipboardList,
+                    },
+                    {
+                      label: "Respond",
+                      text: "A member of the team replies with questions or a direction.",
+                      icon: MessagesSquare,
+                    },
+                    {
+                      label: "Plan",
+                      text: "If it fits, we shape a recommendation and a plan.",
+                      icon: Route,
+                    },
+                  ].map((step, index) => {
+                    const Icon = step.icon;
+                    return (
+                      <li key={step.label} className="group flex gap-4">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-brand-yellow/60 font-display text-[0.6rem] tracking-[0.12em] text-brand-yellow transition-colors duration-500 group-hover:bg-brand-yellow group-hover:text-navy">
+                          <Icon className="h-4 w-4" strokeWidth={1.6} />
+                        </span>
+                        <div>
+                          <p className="font-display text-[0.7rem] uppercase tracking-[0.16em] text-ink/45">
+                            {step.label}
+                          </p>
+                          <p className="mt-1 text-[0.85rem] leading-relaxed text-ink/60">
+                            {step.text}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ol>
                 <p className="mt-6 flex items-start gap-2 border-t border-ink/10 pt-5 text-[0.75rem] leading-relaxed text-ink/40">
                   <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />

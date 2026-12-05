@@ -188,13 +188,13 @@ export function ServiceVerticalPage({ vertical }: { vertical: Vertical }) {
                   }`}
                 >
                   <Reveal className="lg:col-span-5">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-navy">
+                    <div className="group relative aspect-[4/3] overflow-hidden bg-navy">
                       <Image
                         src={capability.image}
                         alt={capability.imageAlt}
                         fill
                         sizes="(min-width: 1024px) 40vw, 100vw"
-                        className="object-cover"
+                        className="object-cover transition-transform duration-[1400ms] ease-premium group-hover:scale-[1.06]"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent" />
                       <span className="absolute left-5 top-5 font-display text-[0.66rem] tracking-[0.22em] text-brand-yellow">
@@ -314,7 +314,7 @@ export function ServiceVerticalPage({ vertical }: { vertical: Vertical }) {
               <Link
                 key={item.slug}
                 href={item.path}
-                className="group flex h-full flex-col border border-ink/10 p-7 transition-colors duration-300 hover:border-navy/25 hover:bg-mist"
+                className="group flex h-full flex-col border border-ink/10 p-7 transition-[transform,border-color,background-color] duration-500 ease-premium hover:-translate-y-1 hover:border-brand-yellow/50 hover:bg-mist"
               >
                 <span className="font-display text-[0.66rem] tracking-[0.22em] text-brand-yellow">
                   {item.number}

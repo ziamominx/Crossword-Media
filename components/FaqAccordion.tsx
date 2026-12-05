@@ -12,11 +12,11 @@ export function FaqAccordion({
           <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
             <span className="flex gap-4">
               <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow" />
-              <span className="font-display text-[1.02rem] font-medium leading-snug text-navy md:text-[1.1rem]">
+              <span className="font-display text-[1.02rem] font-medium leading-snug text-navy transition-colors duration-300 group-hover:text-brand-yellow md:text-[1.1rem]">
                 {item.question}
               </span>
             </span>
-            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-ink/15 text-navy transition-all duration-300 group-open:rotate-45 group-open:border-brand-yellow group-open:bg-brand-yellow">
+            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ink/15 text-navy transition-all duration-500 ease-premium group-hover:border-brand-yellow group-open:rotate-45 group-open:border-brand-yellow group-open:bg-brand-yellow">
               <Plus className="h-3.5 w-3.5" />
             </span>
           </summary>

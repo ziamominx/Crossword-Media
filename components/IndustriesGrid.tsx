@@ -16,7 +16,7 @@ export function IndustriesGrid({ tone = "light" }: { tone?: "light" | "dark" }) 
         <Reveal key={industry.slug} delay={((index % 3) + 1) as 1 | 2 | 3}>
           <Link
             href={`/industries#${industry.slug}`}
-            className={`group relative flex h-full flex-col justify-between gap-8 border-b border-r p-7 transition-colors duration-500 md:p-9 ${
+            className={`group relative flex h-full flex-col justify-between gap-8 border-b border-r p-7 transition-[background-color,box-shadow] duration-500 ease-premium hover:shadow-[inset_0_-3px_0_0_#f5b900] md:p-9 ${
               dark
                 ? "border-white/10 hover:bg-white/[0.04]"
                 : "border-ink/10 hover:bg-mist"
@@ -25,7 +25,7 @@ export function IndustriesGrid({ tone = "light" }: { tone?: "light" | "dark" }) 
             <div className="flex items-start justify-between">
               <ContentIcon
                 name={industry.icon}
-                className={`h-7 w-7 ${dark ? "text-brand-yellow" : "text-navy/60"} transition-colors group-hover:text-brand-yellow`}
+                className={`h-7 w-7 transition-all duration-500 ease-premium group-hover:-translate-y-0.5 group-hover:scale-110 ${dark ? "text-brand-yellow" : "text-navy/60"} group-hover:text-brand-yellow`}
               />
               <span
                 className={`font-display text-[0.65rem] tracking-[0.2em] ${
@@ -43,15 +43,8 @@ export function IndustriesGrid({ tone = "light" }: { tone?: "light" | "dark" }) 
               >
                 {industry.name}
               </h3>
-              <p
-                className={`mt-3 max-w-xs text-[0.83rem] leading-relaxed ${
-                  dark ? "text-white/50" : "text-ink/55"
-                }`}
-              >
-                {industry.audience}
-              </p>
               <span
-                className={`mt-5 inline-flex items-center gap-2 text-[0.66rem] uppercase tracking-[0.18em] ${
+                className={`mt-4 inline-flex items-center gap-2 text-[0.66rem] uppercase tracking-[0.18em] ${
                   dark ? "text-white/35" : "text-ink/40"
                 }`}
               >
