@@ -1,0 +1,460 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --shell: 1320px;
+    --navy: #0b1428;
+    --navy-deep: #111d35;
+    --navy-soft: #18243d;
+    --yellow: #f5b900;
+    --ink: #111827;
+    --muted: #929baa;
+    --mist: #f3f5f8;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-navy font-sans text-white/75 antialiased;
+    font-feature-settings: "cv11", "ss01";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--yellow);
+    color: var(--navy);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img {
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 9vw, 9rem);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-display text-[0.7rem] font-medium uppercase tracking-[0.28em];
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply block h-[2px] w-7 bg-brand-yellow;
+  }
+
+  .display {
+    @apply font-display font-medium uppercase;
+    letter-spacing: -0.03em;
+  }
+
+  .body-lg {
+    @apply text-[1.0625rem] leading-[1.75] md:text-[1.125rem];
+  }
+
+  .rule {
+    @apply h-px w-full bg-white/10;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-sm px-6 py-4 font-display text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-all duration-300 ease-premium;
+    min-height: 52px;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-yellow text-navy;
+  }
+
+  .btn-primary:hover {
+    @apply bg-brand-gold;
+    box-shadow: 0 16px 40px -18px rgba(245, 185, 0, 0.85);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary .btn-arrow,
+  .btn-dark .btn-arrow,
+  .btn-outline .btn-arrow {
+    @apply transition-transform duration-300 ease-premium;
+  }
+
+  .btn-primary:hover .btn-arrow,
+  .btn-dark:hover .btn-arrow,
+  .btn-outline:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-dark {
+    @apply btn bg-brand-yellow text-navy;
+  }
+
+  .btn-dark:hover {
+    @apply bg-brand-gold;
+    box-shadow: 0 16px 40px -18px rgba(245, 185, 0, 0.85);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    @apply btn border border-white/30 text-white;
+  }
+
+  .btn-outline:hover {
+    @apply border-brand-yellow bg-white/5 text-brand-yellow;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline-dark {
+    @apply btn border border-white/25 text-white;
+  }
+
+  .btn-outline-dark:hover {
+    @apply border-brand-yellow bg-brand-yellow text-navy;
+    transform: translateY(-2px);
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-3 font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-300;
+  }
+
+  .link-arrow svg {
+    @apply transition-transform duration-300 ease-premium;
+  }
+
+  .link-arrow:hover {
+    @apply text-brand-yellow;
+  }
+
+  .link-arrow:hover svg {
+    transform: translateX(5px);
+  }
+
+  .hairline {
+    @apply border-t border-white/10;
+  }
+
+  .card-surface {
+    @apply border border-white/10 bg-navy-deep transition-all duration-500 ease-premium;
+  }
+
+  .card-surface:hover {
+    @apply border-brand-yellow/40 shadow-card;
+    transform: translateY(-4px);
+  }
+
+  .grid-lines {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 25% 100%;
+  }
+
+  .paper-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 88px 88px;
+  }
+
+  .field {
+    @apply w-full rounded-sm border border-white/15 bg-navy-soft px-4 py-3.5 text-[0.95rem] text-white transition-colors duration-200 placeholder:text-white/35 focus:border-brand-yellow focus:outline-none focus:ring-1 focus:ring-brand-yellow/25;
+    min-height: 52px;
+  }
+
+  .field-label {
+    @apply mb-2 block font-display text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/60;
+  }
+
+  .field-error {
+    @apply mt-1.5 block text-[0.78rem] text-red-600;
+  }
+
+  .select-field {
+    @apply field appearance-none pr-11;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23ffffff' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 10px 7px;
+  }
+
+  .prose-editorial {
+    @apply text-[1.05rem] leading-[1.8] text-white/75;
+  }
+
+  .prose-editorial > * + * {
+    @apply mt-6;
+  }
+
+  .prose-editorial h2 {
+    @apply mt-12 font-display text-[1.6rem] font-medium leading-tight tracking-[-0.02em] text-white;
+  }
+
+  .prose-editorial h3 {
+    @apply mt-9 font-display text-[1.2rem] font-semibold text-white;
+  }
+
+  .prose-editorial ul {
+    @apply space-y-3 pl-0;
+  }
+
+  .prose-editorial li {
+    @apply relative pl-6;
+  }
+
+  .prose-editorial li::before {
+    content: "";
+    @apply absolute left-0 top-[0.65em] h-[6px] w-[6px] rounded-full bg-brand-yellow;
+  }
+
+  .prose-editorial blockquote {
+    @apply border-l-2 border-brand-yellow pl-6 font-display text-[1.25rem] leading-snug text-white;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .reveal-delay-1 {
+    transition-delay: 90ms;
+  }
+  .reveal-delay-2 {
+    transition-delay: 180ms;
+  }
+  .reveal-delay-3 {
+    transition-delay: 270ms;
+  }
+  .reveal-delay-4 {
+    transition-delay: 360ms;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .mask-fade-r {
+    mask-image: linear-gradient(to right, black 78%, transparent 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Single dark theme
+   The site is designed on one surface: midnight navy with light type. These
+   rules lift the former white / mist panels onto the dark palette so every
+   page reads as one continuous theme.
+--------------------------------------------------------------------------- */
+body .bg-white {
+  background-color: #0b1428;
+}
+body .bg-mist {
+  background-color: #111d35;
+}
+body .bg-mist\/60 {
+  background-color: rgba(17, 29, 53, 0.6);
+}
+body .bg-ink\/10 {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+body .bg-ink\/15 {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+body .hover\:bg-white:hover,
+body .hover\:bg-mist:hover {
+  background-color: #18243d;
+}
+
+body .text-navy {
+  color: #f3f5f8;
+}
+body .text-navy\/70 {
+  color: rgba(243, 245, 248, 0.7);
+}
+body .text-navy\/60 {
+  color: rgba(243, 245, 248, 0.6);
+}
+body .text-navy\/50 {
+  color: rgba(243, 245, 248, 0.5);
+}
+body .text-navy\/40 {
+  color: rgba(243, 245, 248, 0.4);
+}
+body .text-navy\/35 {
+  color: rgba(243, 245, 248, 0.35);
+}
+body .text-navy\/25 {
+  color: rgba(243, 245, 248, 0.25);
+}
+body .text-ink {
+  color: #f3f5f8;
+}
+body .text-ink\/75 {
+  color: rgba(255, 255, 255, 0.75);
+}
+body .text-ink\/70 {
+  color: rgba(255, 255, 255, 0.7);
+}
+body .text-ink\/65 {
+  color: rgba(255, 255, 255, 0.65);
+}
+body .text-ink\/60 {
+  color: rgba(255, 255, 255, 0.6);
+}
+body .text-ink\/55 {
+  color: rgba(255, 255, 255, 0.55);
+}
+body .text-ink\/50 {
+  color: rgba(255, 255, 255, 0.5);
+}
+body .text-ink\/45 {
+  color: rgba(255, 255, 255, 0.45);
+}
+body .text-ink\/40 {
+  color: rgba(255, 255, 255, 0.4);
+}
+body .text-ink\/35 {
+  color: rgba(255, 255, 255, 0.35);
+}
+body .text-ink\/30 {
+  color: rgba(255, 255, 255, 0.3);
+}
+body .hover\:text-navy:hover {
+  color: #ffffff;
+}
+body .hover\:text-navy\/70:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+body .hover\:text-navy\/60:hover {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+body .border-ink\/10 {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+body .border-ink\/15 {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+body .border-navy {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+body .border-navy\/15 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+body .border-navy\/25 {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+body .border-navy\/30 {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+body .border-navy\/40 {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+body .hover\:border-navy:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+body .hover\:border-navy\/25:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+body .hover\:border-navy\/30:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+body .hover\:border-navy\/40:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+body .divide-ink\/10 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.12);
+}
+body .text-red-600,
+body .text-red-700 {
+  color: #fca5a5;
+}
+
+option {
+  color: #0b1428;
+  background-color: #ffffff;
+}
+
+/* Text that sits on a yellow chip or button stays navy. */
+body .bg-brand-yellow.text-navy,
+body .bg-brand-yellow .text-navy,
+body .group:hover .group-hover\:text-navy,
+body .group:hover .group-hover\:bg-brand-yellow .text-navy,
+body .group[open] .text-navy {
+  color: #0b1428;
+}
