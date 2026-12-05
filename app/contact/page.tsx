@@ -172,7 +172,7 @@ export default async function ContactPage({
                           rel="noopener noreferrer"
                           className="mt-1 block text-[0.95rem] text-white transition-colors hover:text-brand-yellow"
                         >
-                          Start a WhatsApp conversation
+                          {site.phone}
                         </a>
                       ) : (
                         <p className="mt-1 text-[0.9rem] text-white/45">

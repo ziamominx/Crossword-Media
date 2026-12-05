@@ -65,6 +65,16 @@ export function organisationSchema() {
     ...(site.phone && !site.phone.includes("0000")
       ? { telephone: site.phone }
       : {}),
+    ...(site.address
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Mumbai",
+            addressRegion: "Maharashtra",
+            addressCountry: "IN",
+          },
+        }
+      : {}),
   };
 }
 

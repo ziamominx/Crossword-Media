@@ -24,8 +24,8 @@ export const site = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918454842994",
   whatsappMessage:
     "Hello Crossword Media, I would like to discuss a business enquiry.",
-  /** Placeholder until supplied. */
-  address: process.env.NEXT_PUBLIC_OFFICE_ADDRESS || "",
+  address:
+    process.env.NEXT_PUBLIC_OFFICE_ADDRESS || "Mumbai, Maharashtra, India",
   hours:
     process.env.NEXT_PUBLIC_BUSINESS_HOURS || "Monday – Friday, 10:00 – 18:30",
   social: {
