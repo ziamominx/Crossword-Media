@@ -52,7 +52,10 @@ export function WhatsAppButton() {
           }
           setContactInView(visible.size > 0);
         },
-        { threshold: 0.2 },
+        // Trigger as soon as a contact section reaches the lower part of the
+        // viewport. A percentage threshold would never fire on the contact
+        // page, where the enquiry section is several screens tall.
+        { threshold: 0, rootMargin: "0px 0px -12% 0px" },
       );
 
       targets.forEach((target) => observer?.observe(target));
