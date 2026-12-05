@@ -15,12 +15,13 @@ export const site = {
     "Crossword Media is an integrated media and brand solutions company connecting businesses with audiences through media platforms, digital campaigns, content, public relations and influential partnerships.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.crosswordmedia.com",
   locale: "en_GB",
-  /** Placeholder until supplied. */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@crosswordmedia.example",
-  /** Placeholder until supplied. */
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+00 0000 0000",
+  email:
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
+    "zia.ur.rehman.momin@gmail.com",
+  /** Display format; `tel:` links strip spaces. */
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 84548 42994",
   /** Digits only, international format. Empty hides WhatsApp entry points. */
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918454842994",
   whatsappMessage:
     "Hello Crossword Media, I would like to discuss a business enquiry.",
   /** Placeholder until supplied. */
@@ -29,7 +30,9 @@ export const site = {
     process.env.NEXT_PUBLIC_BUSINESS_HOURS || "Monday – Friday, 10:00 – 18:30",
   social: {
     linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "",
-    instagram: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || "",
+    instagram:
+      process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM ||
+      "https://www.instagram.com/ziamominn",
     facebook: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "",
     youtube: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || "",
   },
