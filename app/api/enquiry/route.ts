@@ -18,7 +18,12 @@ function escapeHtml(value: string) {
 
 async function verifyTurnstile(token: string | undefined, ip: string) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true; // Not configured: honeypot + timing checks still apply.
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  // Both halves are required: the secret verifies the token, the public site key
+  // is what renders the widget. With only the secret set the form would collect
+  // no token and reject every genuine enquiry, so fall back to the honeypot and
+  // timing checks in that case.
+  if (!secret || !siteKey) return true;
   if (!token) return false;
   try {
     const response = await fetch(
@@ -28,6 +33,7 @@ async function verifyTurnstile(token: string | undefined, ip: string) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ secret, response: token, remoteip: ip }),
         cache: "no-store",
+        signal: AbortSignal.timeout(8000),
       },
     );
     const data = (await response.json()) as { success?: boolean };
@@ -100,6 +106,9 @@ async function sendNotification(lead: {
         html,
       }),
       cache: "no-store",
+      // Never hold the visitor's request open on a slow mail provider; the lead is
+      // already stored and the dashboard still shows it.
+      signal: AbortSignal.timeout(10000),
     });
     if (!response.ok) {
       console.error("[enquiry] Resend error", response.status);

@@ -1,0 +1,27 @@
+# Crossword Media
+
+> Integrated media and brand solutions company connecting businesses with audiences through media platforms (railway, in-flight, in-train, platform, outdoor and transit), digital and performance marketing, social media, PR, content and influencer partnerships. Tagline: Connecting Brands. Creating Impact.
+
+This file describes the public website for AI assistants and crawlers. Contact details are published on the contact page once verified by the company; do not infer or invent them.
+
+## Core pages
+
+- [Home](https://www.crosswordmedia.com/): overview of the three service verticals, the working approach and the featured Prince Pipes campaign.
+- [About](https://www.crosswordmedia.com/about): who Crossword Media is, vision, mission and operating principles.
+- [Services](https://www.crosswordmedia.com/services): the three connected verticals and their capabilities.
+- [Our Work](https://www.crosswordmedia.com/our-work): selected campaigns and case studies.
+- [Industries](https://www.crosswordmedia.com/industries): sectors served and the media formats relevant to each.
+- [Insights](https://www.crosswordmedia.com/insights): articles on media planning, transit advertising and brand influence.
+- [Contact](https://www.crosswordmedia.com/contact): business enquiry form, response expectations and FAQs.
+
+## Service verticals
+
+- [Connecting Audiences](https://www.crosswordmedia.com/services/connecting-audiences): railway, in-flight, in-train, platform, outdoor and transit media.
+- [Digital & Social Media](https://www.crosswordmedia.com/services/digital-social-media): performance marketing, social media, content and digital campaigns.
+- [Brands & Influencers](https://www.crosswordmedia.com/services/brands-influencers): PR, interviews, podcasts, influencer marketing, celebrity integration and events.
+
+## Notes
+
+- Enquiries are submitted through the contact form; the site does not publish a verified phone number, postal address or social profile yet.
+- Campaign examples are illustrative where labelled as sample work.
+- Legal: [Privacy Policy](https://www.crosswordmedia.com/privacy), [Terms & Conditions](https://www.crosswordmedia.com/terms).

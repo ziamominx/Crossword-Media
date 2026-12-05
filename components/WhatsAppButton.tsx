@@ -11,13 +11,11 @@ export function WhatsAppButton() {
       <Link
         href="/contact"
         aria-label="Contact Crossword Media"
-        className="group fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-yellow text-navy shadow-[0_14px_40px_-12px_rgba(245,185,0,0.7)] transition-transform duration-300 ease-premium hover:scale-105 sm:bottom-7 sm:right-7"
+        className="group fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full bg-brand-yellow py-3 pl-4 pr-5 font-display text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-navy shadow-[0_14px_40px_-12px_rgba(245,185,0,0.7)] transition-transform duration-300 ease-premium hover:scale-[1.03] sm:bottom-7 sm:right-7"
         onClick={() => track("contact_cta_click", { location: "floating" })}
       >
-        <MessageCircle className="h-6 w-6" strokeWidth={1.8} />
-        <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap bg-navy px-3 py-2 text-[0.68rem] uppercase tracking-[0.16em] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:block">
-          Start a conversation
-        </span>
+        <MessageCircle className="h-5 w-5" strokeWidth={1.8} />
+        Start a project
       </Link>
     );
   }

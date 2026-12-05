@@ -47,11 +47,7 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="mt-7 text-[0.72rem] uppercase tracking-[0.18em] text-white/30">
-                Social profiles to be confirmed
-              </p>
-            )}
+            ) : null}
           </div>
 
           <div className="md:col-span-2">
@@ -114,19 +110,19 @@ export function Footer() {
                     {site.email}
                   </a>
                 ) : (
-                  <span className="text-white/45">Business email to be confirmed</span>
+                  <Link href="/contact#enquiry" className="transition-colors hover:text-white">
+                    Send us an enquiry
+                  </Link>
                 )}
               </li>
-              <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                {contactConfigured.phone ? (
+              {contactConfigured.phone ? (
+                <li className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
                   <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-white">
                     {site.phone}
                   </a>
-                ) : (
-                  <span className="text-white/45">Telephone to be confirmed</span>
-                )}
-              </li>
+                </li>
+              ) : null}
               {whatsappHref ? (
                 <li className="flex items-start gap-3">
                   <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
@@ -140,14 +136,12 @@ export function Footer() {
                   </a>
                 </li>
               ) : null}
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                {contactConfigured.address ? (
+              {contactConfigured.address ? (
+                <li className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
                   <span>{site.address}</span>
-                ) : (
-                  <span className="text-white/45">Office address to be confirmed</span>
-                )}
-              </li>
+                </li>
+              ) : null}
             </ul>
             <p className="mt-4 text-[0.75rem] leading-relaxed text-white/35">
               {site.hours}

@@ -53,6 +53,11 @@ const contactFaqs = [
     answer:
       "Frequently. The team can operate as a specialist media or brand partner alongside an existing agency, or take a defined part of the programme.",
   },
+  {
+    question: "Which markets do you cover?",
+    answer:
+      "Campaigns are planned around the markets that matter to the brief. Share the cities or regions involved and the team will confirm the media available there before recommending a plan.",
+  },
 ];
 
 export default async function ContactPage({
@@ -129,7 +134,7 @@ export default async function ContactPage({
                         </a>
                       ) : (
                         <p className="mt-1 text-[0.9rem] text-white/45">
-                          To be confirmed
+                          Send us a note using the enquiry form
                         </p>
                       )}
                     </div>
@@ -149,7 +154,7 @@ export default async function ContactPage({
                         </a>
                       ) : (
                         <p className="mt-1 text-[0.9rem] text-white/45">
-                          To be confirmed
+                          Number shared on request
                         </p>
                       )}
                     </div>
@@ -171,7 +176,7 @@ export default async function ContactPage({
                         </a>
                       ) : (
                         <p className="mt-1 text-[0.9rem] text-white/45">
-                          Business number to be confirmed
+                          The business number is shared once we reply
                         </p>
                       )}
                     </div>
@@ -185,7 +190,7 @@ export default async function ContactPage({
                       <p className="mt-1 whitespace-pre-line text-[0.9rem] leading-relaxed text-white/70">
                         {contactConfigured.address
                           ? site.address
-                          : "Office address to be confirmed"}
+                          : "Address shared on request"}
                       </p>
                     </div>
                   </li>
@@ -206,6 +211,9 @@ export default async function ContactPage({
               <div className="mt-6 border border-ink/10 p-7">
                 <p className="font-display text-[0.64rem] uppercase tracking-[0.2em] text-ink/40">
                   What happens next
+                </p>
+                <p className="mt-4 text-[0.8rem] leading-relaxed text-ink/55">
+                  Every business enquiry receives a reply within two working days.
                 </p>
                 <ol className="mt-6 space-y-5">
                   {[

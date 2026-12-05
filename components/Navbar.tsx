@@ -213,6 +213,8 @@ export function Navbar() {
       {/* Mobile navigation */}
       <div
         id="mobile-navigation"
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
         className={cn(
           "fixed inset-x-0 bottom-0 top-0 z-40 flex flex-col bg-navy transition-all duration-500 ease-premium lg:hidden",
           mobileOpen
@@ -246,6 +248,8 @@ export function Navbar() {
                 />
               </button>
               <div
+                aria-hidden={!mobileServices}
+                inert={!mobileServices}
                 className={cn(
                   "overflow-hidden transition-all duration-500 ease-premium",
                   mobileServices ? "max-h-[900px] opacity-100" : "max-h-0 opacity-0",
