@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ClipboardList,
   Clock,
+  Instagram,
   Mail,
   MapPin,
   MessageCircle,
@@ -194,6 +195,24 @@ export default async function ContactPage({
                       </p>
                     </div>
                   </li>
+                  {contactConfigured.social.instagram ? (
+                    <li className="flex gap-4">
+                      <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
+                      <div>
+                        <p className="text-[0.62rem] uppercase tracking-[0.18em] text-white/40">
+                          Instagram
+                        </p>
+                        <a
+                          href={site.social.instagram}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 block text-[0.95rem] text-white transition-colors hover:text-brand-yellow"
+                        >
+                          {`@${site.social.instagram.replace(/\/+$/, "").split("/").pop()}`}
+                        </a>
+                      </div>
+                    </li>
+                  ) : null}
                   <li className="flex gap-4 border-t border-white/10 pt-6">
                     <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
                     <div>
