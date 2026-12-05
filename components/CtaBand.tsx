@@ -23,7 +23,10 @@ export function CtaBand({
   image?: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy text-white">
+    <section
+      data-contact-anchor
+      className="relative isolate overflow-hidden bg-navy text-white"
+    >
       <Image
         src={image}
         alt=""

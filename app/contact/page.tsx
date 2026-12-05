@@ -96,7 +96,11 @@ export default async function ContactPage({
         size="compact"
       />
 
-      <section id="enquiry" className="section scroll-mt-16 bg-white">
+      <section
+        id="enquiry"
+        data-contact-anchor
+        className="section scroll-mt-16 bg-white"
+      >
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <div className="mb-8">

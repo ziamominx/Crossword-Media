@@ -6,7 +6,10 @@ import { Reveal } from "@/components/Reveal";
 /** Closing band: one question, one primary action, as in the reference layout. */
 export function CampaignCta() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#0a1526]">
+    <section
+      data-contact-anchor
+      className="relative isolate overflow-hidden bg-[#0a1526]"
+    >
       <Image
         src="/images/visuals/cta-night.jpg"
         alt=""
