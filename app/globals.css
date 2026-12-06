@@ -451,6 +451,32 @@ option {
   background-color: #ffffff;
 }
 
+/* Looping ribbons: the homepage's continuous horizontal motion. */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: 46s;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
 /* Text that sits on a yellow chip or button stays navy. */
 body .bg-brand-yellow.text-navy,
 body .bg-brand-yellow .text-navy,

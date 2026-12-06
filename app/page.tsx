@@ -3,8 +3,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { SponsorSpotlight } from "@/components/SponsorSpotlight";
 import { VisualHero } from "@/components/VisualHero";
 import { CapabilityTiles } from "@/components/CapabilityTiles";
+import { PhotoRibbon } from "@/components/PhotoRibbon";
 import { ConnectionStrip } from "@/components/ConnectionStrip";
+import { ScrollChapters } from "@/components/ScrollChapters";
+import { ServiceShowcase } from "@/components/ServiceShowcase";
 import { ApproachBand } from "@/components/ApproachBand";
+import { IndustryRibbon } from "@/components/IndustryRibbon";
+import { StatementBand } from "@/components/StatementBand";
+import { InsightTeasers } from "@/components/InsightTeasers";
 import { CampaignCta } from "@/components/CampaignCta";
 import { buildMetadata, organisationSchema, websiteSchema } from "@/lib/seo";
 
@@ -24,9 +30,15 @@ export default function HomePage() {
 
       <VisualHero />
       <CapabilityTiles />
+      <PhotoRibbon />
       <ConnectionStrip />
+      <ScrollChapters />
+      <ServiceShowcase />
       <ApproachBand />
+      <IndustryRibbon />
       <SponsorSpotlight />
+      <StatementBand />
+      <InsightTeasers />
       <CampaignCta />
     </>
   );
