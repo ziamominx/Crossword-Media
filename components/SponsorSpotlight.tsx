@@ -4,8 +4,9 @@ import { InlineFilm } from "@/components/InlineFilm";
 import { featuredSponsor as sponsor } from "@/content/sponsors";
 
 /**
- * Featured campaign card: the campaign photograph on the left, the full
- * vertical film on the right (contained, never cropped), details beneath.
+ * Featured campaign card: the 16:9 campaign photograph on the left and the
+ * 9:16 film flush to the right edge, both sized from their real aspect ratios
+ * so the film fills its column instead of sitting in letterbox bars.
  */
 export function SponsorSpotlight() {
   return (
@@ -17,14 +18,14 @@ export function SponsorSpotlight() {
       <div className="shell">
         <Reveal>
           <article className="overflow-hidden rounded-[18px] bg-[#0f1c33]">
-            <div className="grid lg:grid-cols-[1.02fr_0.98fr] lg:items-stretch">
-              {/* Campaign photograph */}
-              <div className="relative min-h-[280px] overflow-hidden sm:min-h-[360px] lg:min-h-[620px]">
+            <div className="grid lg:grid-cols-[minmax(0,3.16fr)_minmax(0,1fr)] lg:items-stretch">
+              {/* Campaign photograph, 1672x941 */}
+              <div className="relative aspect-[1672/941] overflow-hidden">
                 <Image
                   src={sponsor.image.src}
                   alt={sponsor.image.alt}
                   fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 76vw, 100vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0f1c33] via-[#0f1c33]/25 to-transparent" />
@@ -42,20 +43,20 @@ export function SponsorSpotlight() {
                     {sponsor.route}
                   </p>
                   <span className="mt-3 block h-[2px] w-9 bg-brand-yellow" />
-                  <p className="mt-3 text-[0.92rem] text-white/85">
+                  <p className="mt-3 max-w-[520px] text-[0.92rem] text-white/85">
                     {sponsor.format}
                   </p>
                 </div>
               </div>
 
-              {/* Full vertical film, uncropped */}
-              <div className="relative flex items-center justify-center bg-black">
-                <div className="relative aspect-[9/16] w-full max-h-[80vh] lg:max-h-none lg:h-full lg:w-auto">
+              {/* Full 9:16 film, flush to the card's right edge */}
+              <div className="relative">
+                <div className="relative aspect-[9/16] w-full lg:absolute lg:inset-0 lg:aspect-auto lg:h-full">
                   <InlineFilm
                     src={sponsor.video.src}
                     poster={sponsor.image.src}
                     title={`${sponsor.name} campaign film`}
-                    className="absolute inset-0 h-full w-full object-contain"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
               </div>
