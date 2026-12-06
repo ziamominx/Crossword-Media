@@ -79,7 +79,10 @@ export function ScrollChapters() {
   const chapter = chapters[active];
 
   return (
-    <section className="relative overflow-hidden bg-navy">
+    // No overflow-hidden here: it would turn this into a scroll container and
+    // break position: sticky, leaving the panel to scroll away and expose the
+    // tall track below it as empty space.
+    <section className="relative bg-navy">
       <div className="shell pb-8 pt-[clamp(3.5rem,6vw,6rem)]">
         <Reveal>
           <span className="eyebrow text-brand-yellow">Where brands meet people</span>
