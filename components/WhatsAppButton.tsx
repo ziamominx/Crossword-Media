@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MessageCircle, X } from "lucide-react";
 import { whatsappHref } from "@/content/site";
+import { WhatsAppLogo } from "@/components/icons";
 import { track } from "@/lib/analytics";
 
 const DISMISS_KEY = "cm-whatsapp-shortcut-dismissed";
@@ -92,8 +93,8 @@ export function WhatsAppButton() {
           className="group flex items-center gap-3 rounded-full bg-[#0B1428] py-3 pl-3 pr-4 text-white shadow-[0_16px_40px_-16px_rgba(11,20,40,0.8)] ring-1 ring-white/15 transition-all duration-300 ease-premium hover:-translate-y-0.5 hover:ring-brand-yellow"
           onClick={() => track("whatsapp_click", { location: "floating" })}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-navy">
-            <MessageCircle className="h-5 w-5" strokeWidth={1.8} />
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white">
+            <WhatsAppLogo className="h-5 w-5" />
           </span>
           <span className="hidden text-[0.7rem] font-semibold uppercase tracking-[0.16em] sm:block">
             WhatsApp

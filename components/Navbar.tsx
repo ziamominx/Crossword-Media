@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
+import { WhatsAppLogo } from "@/components/icons";
+import { whatsappHref } from "@/content/site";
 import { verticals } from "@/content/services";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics";
@@ -129,6 +131,19 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {whatsappHref ? (
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with Crossword Media on WhatsApp"
+              title="WhatsApp"
+              onClick={() => track("whatsapp_click", { location: "navbar" })}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-12px_rgba(37,211,102,0.9)] transition-transform duration-300 ease-premium hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
+            >
+              <WhatsAppLogo className="h-5 w-5" />
+            </a>
+          ) : null}
           <Link
             href="/contact"
             className="btn-primary hidden !px-5 !py-3 text-[0.8rem] sm:inline-flex"
@@ -294,17 +309,34 @@ export function Navbar() {
             </nav>
 
             <div className="mt-auto pt-10">
-              <Link
-                href="/contact"
-                className="btn-primary w-full"
-                onClick={() => {
-                  track("contact_cta_click", { location: "mobile_menu" });
-                  setMobileOpen(false);
-                }}
-              >
-                Let&apos;s talk
-                <ArrowRight className="btn-arrow h-4 w-4" />
-              </Link>
+              <div className="flex items-center gap-3">
+                <Link
+                  href="/contact"
+                  className="btn-primary flex-1"
+                  onClick={() => {
+                    track("contact_cta_click", { location: "mobile_menu" });
+                    setMobileOpen(false);
+                  }}
+                >
+                  Let&apos;s talk
+                  <ArrowRight className="btn-arrow h-4 w-4" />
+                </Link>
+                {whatsappHref ? (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat with Crossword Media on WhatsApp"
+                    onClick={() => {
+                      track("whatsapp_click", { location: "mobile_menu" });
+                      setMobileOpen(false);
+                    }}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white"
+                  >
+                    <WhatsAppLogo className="h-5 w-5" />
+                  </a>
+                ) : null}
+              </div>
               <p className="mt-6 text-[0.72rem] uppercase tracking-[0.22em] text-white/35">
                 Connecting Brands. Creating Impact.
               </p>
