@@ -123,7 +123,18 @@ export default async function ContactPage({
             <Reveal>
               <div className="bg-navy p-7 text-white md:p-8">
                 <p className="eyebrow text-brand-yellow">Direct contact</p>
-                <ul className="mt-7 space-y-6">
+                <div className="mt-6 border-b border-white/10 pb-6">
+                  <p className="font-display text-[1.05rem] font-semibold tracking-[0.01em] text-white">
+                    {site.contact.name}
+                  </p>
+                  <p className="mt-1 text-[0.85rem] text-white/70">
+                    {site.contact.role}
+                  </p>
+                  <p className="mt-1 text-[0.8rem] leading-relaxed text-brand-yellow/90">
+                    {site.contact.unit}
+                  </p>
+                </div>
+                <ul className="mt-6 space-y-6">
                   <li className="flex gap-4">
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
                     <div>

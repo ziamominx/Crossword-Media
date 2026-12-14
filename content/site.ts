@@ -15,13 +15,20 @@ export const site = {
     "Crossword Media is an integrated media and brand solutions company connecting businesses with audiences through media platforms, digital campaigns, content, public relations and influential partnerships.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.crosswordmedia.com",
   locale: "en_GB",
+  /** Named contact shown on the contact page and in the footer. */
+  contact: {
+    name: process.env.NEXT_PUBLIC_CONTACT_NAME || "Sajeed Momin",
+    role: process.env.NEXT_PUBLIC_CONTACT_ROLE || "GM - Marketing & Sales",
+    unit:
+      process.env.NEXT_PUBLIC_CONTACT_UNIT ||
+      "Track & Trend: Vande Bharat | Shatabdi Express",
+  },
   email:
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
-    "zia.ur.rehman.momin@gmail.com",
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "sajeed@crosswordmedia.in",
   /** Display format; `tel:` links strip spaces. */
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 84548 42994",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 98192 44603",
   /** Digits only, international format. Empty hides WhatsApp entry points. */
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918454842994",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919819244603",
   whatsappMessage:
     "Hello Crossword Media, I would like to discuss a business enquiry.",
   address:
@@ -30,9 +37,7 @@ export const site = {
     process.env.NEXT_PUBLIC_BUSINESS_HOURS || "Monday – Friday, 10:00 – 18:30",
   social: {
     linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "",
-    instagram:
-      process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM ||
-      "https://www.instagram.com/ziamominn",
+    instagram: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || "",
     facebook: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "",
     youtube: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || "",
   },

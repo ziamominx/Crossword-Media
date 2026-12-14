@@ -102,7 +102,14 @@ export function Footer() {
             <h2 className="font-display text-[0.68rem] uppercase tracking-[0.24em] text-white/40">
               Contact
             </h2>
-            <ul className="mt-5 space-y-4 text-[0.88rem] text-white/65">
+            <p className="mt-5 text-[0.92rem] font-semibold text-white">
+              {site.contact.name}
+            </p>
+            <p className="mt-1 text-[0.78rem] text-white/55">{site.contact.role}</p>
+            <p className="mt-0.5 text-[0.75rem] leading-relaxed text-brand-yellow/80">
+              {site.contact.unit}
+            </p>
+            <ul className="mt-4 space-y-4 text-[0.88rem] text-white/65">
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
                 {contactConfigured.email ? (
