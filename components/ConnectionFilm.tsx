@@ -48,7 +48,7 @@ export function ConnectionFilm({
 
   return (
     <div
-      className={`group/film relative ${className ?? ""}`}
+      className={className ?? "relative"}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") play();
       }}
