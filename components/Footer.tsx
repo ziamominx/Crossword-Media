@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { footerNav, site, contactConfigured, whatsappHref } from "@/content/site";
+import { trackTrend } from "@/content/magazine";
 import { BackToTop } from "@/components/BackToTop";
 
 const socialLabels: { key: keyof typeof site.social; label: string }[] = [
@@ -48,6 +50,20 @@ export function Footer() {
                 ))}
               </ul>
             ) : null}
+            <div className="mt-7 flex items-center gap-4 border-t border-white/10 pt-5">
+              <Image
+                src={trackTrend.logo.src}
+                alt={trackTrend.logo.alt}
+                width={trackTrend.logo.width}
+                height={trackTrend.logo.height}
+                className="h-10 w-auto shrink-0"
+              />
+              <p className="text-[0.75rem] leading-relaxed text-white/45">
+                Our railway magazine,
+                <br />
+                on Vande Bharat &amp; Shatabdi Express.
+              </p>
+            </div>
           </div>
 
           <div className="md:col-span-2">

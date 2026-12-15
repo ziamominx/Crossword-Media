@@ -5,6 +5,7 @@ import { VisualHero } from "@/components/VisualHero";
 import { CapabilityTiles } from "@/components/CapabilityTiles";
 import { PhotoRibbon } from "@/components/PhotoRibbon";
 import { ConnectionStrip } from "@/components/ConnectionStrip";
+import { MagazineBand } from "@/components/MagazineBand";
 import { ScrollChapters } from "@/components/ScrollChapters";
 import { ServiceShowcase } from "@/components/ServiceShowcase";
 import { ApproachBand } from "@/components/ApproachBand";
@@ -32,6 +33,7 @@ export default function HomePage() {
       <CapabilityTiles />
       <PhotoRibbon />
       <ConnectionStrip />
+      <MagazineBand />
       <ScrollChapters />
       <ServiceShowcase />
       <ApproachBand />
