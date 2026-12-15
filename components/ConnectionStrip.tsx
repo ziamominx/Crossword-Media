@@ -1,22 +1,18 @@
-import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
+import { ConnectionFilm } from "@/components/ConnectionFilm";
 
-const photos = [
+const clips = [
   {
-    src: "/images/visuals/strip-transit.jpg",
-    alt: "Commuters walking through a station concourse lined with digital advertising panels",
+    src: "/videos/vande-bharat.mp4",
+    title: "Vande Bharat film",
   },
   {
-    src: "/images/visuals/strip-social.jpg",
-    alt: "A phone showing a social post above a laptop with a growth chart",
-  },
-  {
-    src: "/images/visuals/strip-award.jpg",
-    alt: "A golden trophy on a spotlit awards stage",
+    src: "/videos/airlines.mp4",
+    title: "Airlines film",
   },
 ];
 
-/** Dark band reinforcing that the three capabilities work as one brand. */
+/** Dark band reinforcing that the capabilities work as one brand. */
 export function ConnectionStrip() {
   return (
     <section className="relative overflow-hidden border-y border-white/10 bg-navy-deep text-white">
@@ -31,21 +27,19 @@ export function ConnectionStrip() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {photos.map((photo, index) => (
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {clips.map((clip, index) => (
             <Reveal
-              key={photo.src}
+              key={clip.src}
               delay={((index % 3) + 1) as 1 | 2 | 3}
             >
-              <div className="group relative aspect-[16/10] overflow-hidden rounded-[10px] border border-white/10 bg-navy">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, 100vw"
-                  className="object-cover transition-transform duration-[1400ms] ease-premium group-hover:scale-[1.06]"
+              <div className="group relative aspect-video overflow-hidden rounded-[10px] border border-white/10 bg-navy">
+                <ConnectionFilm
+                  src={clip.src}
+                  title={clip.title}
+                  className="absolute inset-0"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </div>
             </Reveal>
           ))}
