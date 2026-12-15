@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 
 /**
- * Inline film tile: plays muted on hover (mouse), and can be started or paused
- * with the centred play button or by tapping the video on touch screens.
+ * Inline film tile with sound. Hover plays it (sound when the browser allows
+ * audible autoplay; otherwise muted with a "Tap for sound" control). The play
+ * button or a tap starts it with sound. Only one film plays at a time.
  */
 export function ConnectionFilm({
   src,
@@ -19,30 +21,62 @@ export function ConnectionFilm({
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
 
-  const play = useCallback(() => {
+  const playWithSound = useCallback(async (allowMutedFallback: boolean) => {
     const video = videoRef.current;
     if (!video) return;
-    void video.play().catch(() => {});
+    video.muted = false;
+    try {
+      await video.play();
+    } catch {
+      if (!allowMutedFallback) return;
+      // Browsers can block audible autoplay until the visitor interacts with
+      // the page. Play muted so hover still previews, and offer unmute.
+      video.muted = true;
+      try {
+        await video.play();
+      } catch {
+        /* ignore */
+      }
+    }
   }, []);
 
   const toggle = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused) void video.play().catch(() => {});
+    if (video.paused) void playWithSound(true);
     else video.pause();
-  }, []);
+  }, [playWithSound]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const onPlay = () => setPlaying(true);
+
+    const onPlay = () => {
+      setPlaying(true);
+      window.dispatchEvent(
+        new CustomEvent<HTMLVideoElement>("connection-film:play", {
+          detail: video,
+        }),
+      );
+    };
     const onPause = () => setPlaying(false);
+    const onVolumeChange = () => setMuted(video.muted);
+    const onOtherPlay = (event: Event) => {
+      const other = (event as CustomEvent<HTMLVideoElement>).detail;
+      if (other && other !== video) video.pause();
+    };
+
     video.addEventListener("play", onPlay);
     video.addEventListener("pause", onPause);
+    video.addEventListener("volumechange", onVolumeChange);
+    window.addEventListener("connection-film:play", onOtherPlay);
     return () => {
       video.removeEventListener("play", onPlay);
       video.removeEventListener("pause", onPause);
+      video.removeEventListener("volumechange", onVolumeChange);
+      window.removeEventListener("connection-film:play", onOtherPlay);
     };
   }, []);
 
@@ -50,7 +84,7 @@ export function ConnectionFilm({
     <div
       className={className ?? "relative"}
       onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") play();
+        if (event.pointerType === "mouse") void playWithSound(true);
       }}
       onPointerLeave={(event) => {
         if (event.pointerType !== "mouse") return;
@@ -58,6 +92,7 @@ export function ConnectionFilm({
         if (!video) return;
         video.pause();
         video.currentTime = 0;
+        video.muted = false;
       }}
     >
       <video
@@ -65,7 +100,6 @@ export function ConnectionFilm({
         src={src}
         poster={poster}
         aria-label={title}
-        muted
         loop
         playsInline
         preload="metadata"
@@ -92,6 +126,33 @@ export function ConnectionFilm({
           </svg>
         )}
       </button>
+
+      {playing ? (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            const video = videoRef.current;
+            if (!video) return;
+            video.muted = !video.muted;
+          }}
+          aria-label={muted ? `Unmute ${title}` : `Mute ${title}`}
+          className={`absolute bottom-3 right-3 z-20 flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-navy-deep/75 text-white backdrop-blur-sm transition-colors duration-300 hover:border-brand-yellow hover:bg-brand-yellow hover:text-navy ${
+            muted
+              ? "px-3 text-[0.68rem] font-semibold uppercase tracking-[0.12em]"
+              : "w-9 justify-center"
+          }`}
+        >
+          {muted ? (
+            <>
+              <VolumeX className="h-4 w-4" strokeWidth={1.75} />
+              <span>Tap for sound</span>
+            </>
+          ) : (
+            <Volume2 className="h-4 w-4" strokeWidth={1.75} />
+          )}
+        </button>
+      ) : null}
     </div>
   );
 }
