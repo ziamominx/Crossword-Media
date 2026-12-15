@@ -50,18 +50,16 @@ export function Footer() {
                 ))}
               </ul>
             ) : null}
-            <div className="mt-7 flex items-center gap-4 border-t border-white/10 pt-5">
+            <div className="mt-7 border-t border-white/10 pt-5">
               <Image
                 src={trackTrend.logo.src}
                 alt={trackTrend.logo.alt}
                 width={trackTrend.logo.width}
                 height={trackTrend.logo.height}
-                className="h-10 w-auto shrink-0"
+                className="h-11 w-auto"
               />
-              <p className="text-[0.75rem] leading-relaxed text-white/45">
-                Our railway magazine,
-                <br />
-                on Vande Bharat &amp; Shatabdi Express.
+              <p className="mt-3 text-[0.75rem] leading-relaxed text-white/45">
+                Our railway magazine, on Vande Bharat &amp; Shatabdi Express.
               </p>
             </div>
           </div>
