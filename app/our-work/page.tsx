@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Info } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
 import { CtaBand } from "@/components/CtaBand";
@@ -36,21 +35,6 @@ export default function OurWorkPage() {
 
       <section className="section bg-white">
         <div className="shell">
-          <Reveal>
-            <div className="flex items-start gap-3 border border-brand-yellow/40 bg-brand-yellow/[0.06] p-5">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-navy/60" />
-              <p className="max-w-3xl text-[0.82rem] leading-relaxed text-ink/60">
-                <strong className="font-semibold text-navy">
-                  A note on this portfolio.
-                </strong>{" "}
-                No completed campaigns, client names, logos or results have been
-                supplied for publication. Every project below is a clearly labelled
-                illustrative capability demonstration. Verified case studies will
-                replace them as soon as they are approved.
-              </p>
-            </div>
-          </Reveal>
-
           <PortfolioGrid />
 
           <Reveal>
