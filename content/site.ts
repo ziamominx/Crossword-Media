@@ -25,10 +25,16 @@ export const site = {
   },
   email:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL || "sajeed@crosswordmedia.in",
+  /** Team mailbox and general contact shown below the named contact. */
+  team: {
+    name: process.env.NEXT_PUBLIC_TEAM_NAME || "Team Crossword Media",
+    email:
+      process.env.NEXT_PUBLIC_TEAM_EMAIL || "info@crosswordmedia.in",
+  },
   /** Display format; `tel:` links strip spaces. */
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 98192 44603",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 8454849294",
   /** Digits only, international format. Empty hides WhatsApp entry points. */
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919819244603",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918454849294",
   whatsappMessage:
     "Hello Crossword Media, I would like to discuss a business enquiry.",
   address:

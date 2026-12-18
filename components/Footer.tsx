@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { footerNav, site, contactConfigured, whatsappHref } from "@/content/site";
 import { trackTrend } from "@/content/magazine";
@@ -114,54 +113,62 @@ export function Footer() {
             <p className="mt-5 text-[0.92rem] font-semibold text-white">
               {site.contact.name}
             </p>
-            <p className="mt-1 text-[0.78rem] text-white/55">{site.contact.role}</p>
-            <p className="mt-0.5 text-[0.75rem] leading-relaxed text-brand-yellow/80">
+            {contactConfigured.email ? (
+              <a
+                href={`mailto:${site.email}`}
+                className="mt-1 block text-[0.85rem] text-white/70 transition-colors hover:text-white"
+              >
+                {site.email}
+              </a>
+            ) : (
+              <Link
+                href="/contact#enquiry"
+                className="mt-1 block text-[0.85rem] text-white/70 transition-colors hover:text-white"
+              >
+                Send us an enquiry
+              </Link>
+            )}
+            <p className="mt-4 text-[0.78rem] text-white/55">{site.contact.role}</p>
+            <p className="mt-1 text-[0.75rem] leading-relaxed text-brand-yellow/80">
               {site.contact.unit}
             </p>
-            <ul className="mt-4 space-y-4 text-[0.88rem] text-white/65">
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                {contactConfigured.email ? (
-                  <a href={`mailto:${site.email}`} className="transition-colors hover:text-white">
-                    {site.email}
-                  </a>
-                ) : (
-                  <Link href="/contact#enquiry" className="transition-colors hover:text-white">
-                    Send us an enquiry
-                  </Link>
-                )}
-              </li>
-              {contactConfigured.phone ? (
-                <li className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-white">
-                    {site.phone}
-                  </a>
+            <div className="mt-5">
+              <p className="text-[0.92rem] font-semibold text-white">{site.team.name}</p>
+              <a
+                href={`mailto:${site.team.email}`}
+                className="mt-1 block text-[0.85rem] text-white/70 transition-colors hover:text-white"
+              >
+                {site.team.email}
+              </a>
+              <ul className="mt-2 space-y-1.5 text-[0.85rem] text-white/65">
+                {contactConfigured.phone ? (
+                  <li>
+                    <a
+                      href={`tel:${site.phone.replace(/\s/g, "")}`}
+                      className="transition-colors hover:text-white"
+                    >
+                      {site.phone}
+                    </a>
+                  </li>
+                ) : null}
+                {whatsappHref ? (
+                  <li>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors hover:text-white"
+                    >
+                      WhatsApp business line
+                    </a>
+                  </li>
+                ) : null}
+                {contactConfigured.address ? <li>{site.address}</li> : null}
+                <li className="pt-1 text-[0.75rem] leading-relaxed text-white/35">
+                  {site.hours}
                 </li>
-              ) : null}
-              {whatsappHref ? (
-                <li className="flex items-start gap-3">
-                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    WhatsApp business line
-                  </a>
-                </li>
-              ) : null}
-              {contactConfigured.address ? (
-                <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                  <span>{site.address}</span>
-                </li>
-              ) : null}
-            </ul>
-            <p className="mt-4 text-[0.75rem] leading-relaxed text-white/35">
-              {site.hours}
-            </p>
+              </ul>
+            </div>
           </div>
         </div>
 

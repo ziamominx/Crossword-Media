@@ -2,13 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ClipboardList,
-  Clock,
-  Instagram,
-  Mail,
-  MapPin,
-  MessageCircle,
   MessagesSquare,
-  Phone,
   Route,
   ShieldCheck,
 } from "lucide-react";
@@ -127,117 +121,58 @@ export default async function ContactPage({
                   <p className="font-display text-[1.05rem] font-semibold tracking-[0.01em] text-white">
                     {site.contact.name}
                   </p>
-                  <p className="mt-1 text-[0.85rem] text-white/70">
+                  {contactConfigured.email ? (
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="mt-1 block text-[0.9rem] text-white/85 transition-colors hover:text-brand-yellow"
+                    >
+                      {site.email}
+                    </a>
+                  ) : null}
+                  <p className="mt-4 text-[0.85rem] text-white/70">
                     {site.contact.role}
                   </p>
                   <p className="mt-1 text-[0.8rem] leading-relaxed text-brand-yellow/90">
                     {site.contact.unit}
                   </p>
                 </div>
-                <ul className="mt-6 space-y-6">
-                  <li className="flex gap-4">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                    <div>
-                      <p className="text-[0.62rem] uppercase tracking-[0.18em] text-white/40">
-                        Business email
-                      </p>
-                      {contactConfigured.email ? (
-                        <a
-                          href={`mailto:${site.email}`}
-                          className="mt-1 block text-[0.95rem] text-white transition-colors hover:text-brand-yellow"
-                        >
-                          {site.email}
-                        </a>
-                      ) : (
-                        <p className="mt-1 text-[0.9rem] text-white/45">
-                          Send us a note using the enquiry form
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                  <li className="flex gap-4">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                    <div>
-                      <p className="text-[0.62rem] uppercase tracking-[0.18em] text-white/40">
-                        Telephone
-                      </p>
-                      {contactConfigured.phone ? (
+                <div className="mt-6">
+                  <p className="font-display text-[1.05rem] font-semibold tracking-[0.01em] text-white">
+                    {site.team.name}
+                  </p>
+                  <a
+                    href={`mailto:${site.team.email}`}
+                    className="mt-1 block text-[0.9rem] text-white/85 transition-colors hover:text-brand-yellow"
+                  >
+                    {site.team.email}
+                  </a>
+                  <ul className="mt-4 space-y-2 text-[0.9rem] text-white/70">
+                    {contactConfigured.phone ? (
+                      <li>
                         <a
                           href={`tel:${site.phone.replace(/\s/g, "")}`}
-                          className="mt-1 block text-[0.95rem] text-white transition-colors hover:text-brand-yellow"
+                          className="transition-colors hover:text-brand-yellow"
                         >
                           {site.phone}
                         </a>
-                      ) : (
-                        <p className="mt-1 text-[0.9rem] text-white/45">
-                          Number shared on request
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                  <li className="flex gap-4">
-                    <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                    <div>
-                      <p className="text-[0.62rem] uppercase tracking-[0.18em] text-white/40">
-                        WhatsApp
-                      </p>
-                      {whatsappHref ? (
+                      </li>
+                    ) : null}
+                    {whatsappHref ? (
+                      <li>
                         <a
                           href={whatsappHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-1 block text-[0.95rem] text-white transition-colors hover:text-brand-yellow"
+                          className="transition-colors hover:text-brand-yellow"
                         >
-                          {site.phone}
+                          WhatsApp business line
                         </a>
-                      ) : (
-                        <p className="mt-1 text-[0.9rem] text-white/45">
-                          The business number is shared once we reply
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                  <li className="flex gap-4">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                    <div>
-                      <p className="text-[0.62rem] uppercase tracking-[0.18em] text-white/40">
-                        Office
-                      </p>
-                      <p className="mt-1 whitespace-pre-line text-[0.9rem] leading-relaxed text-white/70">
-                        {contactConfigured.address
-                          ? site.address
-                          : "Address shared on request"}
-                      </p>
-                    </div>
-                  </li>
-                  {contactConfigured.social.instagram ? (
-                    <li className="flex gap-4">
-                      <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                      <div>
-                        <p className="text-[0.62rem] uppercase tracking-[0.18em] text-white/40">
-                          Instagram
-                        </p>
-                        <a
-                          href={site.social.instagram}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-1 block text-[0.95rem] text-white transition-colors hover:text-brand-yellow"
-                        >
-                          {`@${site.social.instagram.replace(/\/+$/, "").split("/").pop()}`}
-                        </a>
-                      </div>
-                    </li>
-                  ) : null}
-                  <li className="flex gap-4 border-t border-white/10 pt-6">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={1.5} />
-                    <div>
-                      <p className="text-[0.62rem] uppercase tracking-[0.18em] text-white/40">
-                        Business hours
-                      </p>
-                      <p className="mt-1 text-[0.9rem] text-white/70">{site.hours}</p>
-                    </div>
-                  </li>
-                </ul>
+                      </li>
+                    ) : null}
+                    {contactConfigured.address ? <li>{site.address}</li> : null}
+                    <li className="pt-2 text-[0.8rem] text-white/45">{site.hours}</li>
+                  </ul>
+                </div>
               </div>
             </Reveal>
 
