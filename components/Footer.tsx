@@ -25,7 +25,7 @@ export function Footer() {
         <div className="grid gap-12 py-16 md:grid-cols-12 md:gap-8 md:py-20">
           <div className="md:col-span-4">
             <BrandMark />
-            <p className="mt-6 font-display text-[0.95rem] uppercase tracking-[0.16em] text-brand-yellow">
+            <p className="mt-6 font-display text-[0.95rem] uppercase tracking-[0.16em] text-brand-yellow md:mt-[38px]">
               {site.tagline}
             </p>
             <p className="mt-5 max-w-sm text-[0.9rem] leading-relaxed text-white/55">
@@ -52,7 +52,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <h2 className="font-display text-[0.68rem] uppercase tracking-[0.24em] text-white/40">
+            <h2 className="font-display text-[0.68rem] uppercase tracking-[0.24em] text-white/40 md:mt-[80px]">
               Quick links
             </h2>
             <ul className="mt-5 space-y-2.5">
@@ -70,7 +70,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="font-display text-[0.68rem] uppercase tracking-[0.24em] text-white/40">
+            <h2 className="font-display text-[0.68rem] uppercase tracking-[0.24em] text-white/40 md:mt-[80px]">
               Our services
             </h2>
             <ul className="mt-5 space-y-2.5">
