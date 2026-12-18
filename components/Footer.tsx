@@ -105,7 +105,7 @@ export function Footer() {
               alt={trackTrend.logo.alt}
               width={trackTrend.logo.width}
               height={trackTrend.logo.height}
-              className="mb-7 h-16 w-auto sm:h-[68px]"
+              className="mb-3 h-16 w-auto sm:h-[68px]"
             />
             <h2 className="font-display text-[0.68rem] uppercase tracking-[0.24em] text-white/40">
               Contact
