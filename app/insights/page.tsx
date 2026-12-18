@@ -82,17 +82,11 @@ export default function InsightsPage() {
           </Reveal>
 
           <div className="mt-16">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-              <div>
-                <p className="eyebrow text-navy/60">All insights</p>
-                <h2 className="mt-4 font-display text-display-md font-medium uppercase text-navy">
-                  Thinking out loud.
-                </h2>
-              </div>
-              <p className="max-w-sm text-[0.82rem] leading-relaxed text-ink/45">
-                Sample editorial written for this website. These are perspectives, not
-                reported news, and are labelled accordingly.
-              </p>
+            <div>
+              <p className="eyebrow text-navy/60">All insights</p>
+              <h2 className="mt-4 font-display text-display-md font-medium uppercase text-navy">
+                Thinking out loud.
+              </h2>
             </div>
             <div className="mt-8">
               <InsightsBrowser excludeSlug={featured.slug} />

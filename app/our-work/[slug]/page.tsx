@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Info } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -39,7 +39,6 @@ export default async function ProjectPage({ params }: Params) {
     { label: "Client", value: project.client },
     { label: "Industry", value: project.industry },
     { label: "Category", value: project.category },
-    { label: "Year", value: project.year },
   ];
 
   return (
@@ -59,7 +58,7 @@ export default async function ProjectPage({ params }: Params) {
 
       <section className="bg-white">
         <div className="shell">
-          <div className="grid border-b border-ink/10 md:grid-cols-4">
+          <div className="grid border-b border-ink/10 md:grid-cols-3">
             {meta.map((item) => (
               <div
                 key={item.label}
@@ -74,18 +73,6 @@ export default async function ProjectPage({ params }: Params) {
               </div>
             ))}
           </div>
-
-          {project.isSample ? (
-            <Reveal>
-              <div className="mt-8 flex items-start gap-3 border border-brand-yellow/40 bg-brand-yellow/[0.06] p-5">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-navy/60" />
-                <p className="text-[0.8rem] leading-relaxed text-ink/60">
-                  This is an illustrative capability demonstration. No client
-                  relationship, campaign delivery or performance result is claimed.
-                </p>
-              </div>
-            </Reveal>
-          ) : null}
 
           <div className="grid gap-14 py-16 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-8">
@@ -143,24 +130,6 @@ export default async function ProjectPage({ params }: Params) {
                   </div>
                 </Reveal>
 
-                <Reveal>
-                  <div className="bg-mist p-6 md:p-8">
-                    <h2 className="font-display text-[0.68rem] uppercase tracking-[0.22em] text-navy/60">
-                      Results
-                    </h2>
-                    <ul className="mt-4 space-y-3">
-                      {project.results.map((result) => (
-                        <li
-                          key={result}
-                          className="flex items-start gap-3 text-[0.92rem] leading-relaxed text-ink/60"
-                        >
-                          <span className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-brand-yellow" />
-                          {result}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Reveal>
               </div>
             </div>
 

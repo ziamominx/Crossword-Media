@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Info } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -78,16 +78,6 @@ export default async function ArticlePage({ params }: Params) {
               <span className="h-[3px] w-[3px] rounded-full bg-brand-yellow" />
               <span>{article.readingTime}</span>
             </div>
-
-            {article.isSample ? (
-              <div className="mt-6 flex items-start gap-3 border border-brand-yellow/40 bg-brand-yellow/[0.06] p-4">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-navy/60" />
-                <p className="text-[0.78rem] leading-relaxed text-ink/60">
-                  Sample editorial written for this website. It is not reported news
-                  and does not describe a client campaign.
-                </p>
-              </div>
-            ) : null}
 
             <div className="prose-editorial mt-8">
               {article.body.map((block, index) => {

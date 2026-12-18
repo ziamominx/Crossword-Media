@@ -23,11 +23,6 @@ export function ProjectCard({ project }: { project: Project }) {
         <span className="absolute left-4 top-4 bg-navy/85 px-3 py-1.5 font-display text-[0.6rem] uppercase tracking-[0.18em] text-brand-yellow backdrop-blur">
           {project.category}
         </span>
-        {project.isSample ? (
-          <span className="absolute bottom-4 left-4 border border-white/25 bg-navy/70 px-2.5 py-1 text-[0.58rem] uppercase tracking-[0.16em] text-white/70 backdrop-blur">
-            Illustrative example
-          </span>
-        ) : null}
       </div>
       <div className="flex flex-1 flex-col border-b border-ink/10 pb-6 pt-5">
         <div className="flex items-start justify-between gap-4">

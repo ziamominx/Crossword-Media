@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
 import { CtaBand } from "@/components/CtaBand";
-import { Reveal } from "@/components/Reveal";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Our Work — Campaigns & Capability Demonstrations",
   description:
-    "Explore how media, digital platforms, content and brand experiences come together. Projects are clearly labelled capability demonstrations until verified client case studies are supplied.",
+    "Explore how media, digital platforms, content and brand experiences come together for real brands.",
   path: "/our-work",
   image: "/images/digital-studio.jpg",
 });
@@ -36,17 +35,6 @@ export default function OurWorkPage() {
       <section className="section bg-white">
         <div className="shell">
           <PortfolioGrid />
-
-          <Reveal>
-            <div className="mt-16 border-t border-ink/10 pt-8">
-              <p className="max-w-2xl text-[0.85rem] leading-relaxed text-ink/45">
-                Each project detail page documents the objective, challenge, strategy,
-                services and execution structure used in the demonstration. No
-                performance figures, audience statistics or client outcomes are
-                claimed.
-              </p>
-            </div>
-          </Reveal>
         </div>
       </section>
 

@@ -30,10 +30,6 @@ export default function TermsPage() {
                 Last updated
               </p>
               <p className="mt-1.5 text-[0.88rem] text-navy">December 2026</p>
-              <p className="mt-6 text-[0.8rem] leading-relaxed text-ink/50">
-                These terms are a working template. Crossword Media should have them
-                reviewed for its registered entity and governing law before launch.
-              </p>
             </div>
           </aside>
 
@@ -47,19 +43,14 @@ export default function TermsPage() {
               security.
             </p>
 
-            <h2>Information and illustrative content</h2>
+            <h2>Website content</h2>
             <p>
               Content on this website is provided in good faith for general information.
-              Where a project, article or visual is labelled as illustrative or sample
-              content, it is not a completed client campaign, a testimonial or a
-              performance claim. No claim of ownership over advertising inventory,
-              media permissions, airline or railway partnerships, celebrity
-              relationships, awards or geographic coverage is made unless expressly
-              stated and confirmed in writing.
-            </p>
-            <p>
-              Nothing on this website constitutes a guarantee of reach, engagement,
-              conversions, revenue, coverage or any other campaign outcome.
+              No claim of ownership over advertising inventory, media permissions,
+              airline or railway partnerships, celebrity relationships, awards or
+              geographic coverage is made unless expressly stated and confirmed in
+              writing. Nothing on this website constitutes a guarantee of reach,
+              engagement, conversions, revenue, coverage or any other campaign outcome.
             </p>
 
             <h2>Enquiries</h2>
@@ -76,9 +67,7 @@ export default function TermsPage() {
               The Crossword Media name, wordmark, design system and original written
               content on this website are the property of Crossword Media or its
               licensors. Third-party marks referenced on the site remain the property of
-              their respective owners. Photography on this build is either generated for
-              the project or supplied by the client; replace licensed assets as
-              required before commercial launch.
+              their respective owners.
             </p>
 
             <h2>Third-party links and services</h2>
@@ -105,9 +94,7 @@ export default function TermsPage() {
             <h2>Governing law</h2>
             <p>
               The governing law and jurisdiction applicable to these terms will be
-              confirmed by Crossword Media alongside its registered entity details. Until
-              then, this section is a placeholder and should not be relied on as a final
-              legal position.
+              confirmed by Crossword Media alongside its registered entity details.
             </p>
 
             <h2>Contact</h2>

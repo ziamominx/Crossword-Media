@@ -342,13 +342,6 @@ export default function AboutPage() {
               </Link>
             </div>
           </Reveal>
-
-          <Reveal>
-            <p className="mt-8 text-center text-[0.78rem] text-ink/40">
-              Company history, team size, office locations and awards are published
-              only once supplied and verified by Crossword Media.
-            </p>
-          </Reveal>
         </div>
       </section>
 

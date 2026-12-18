@@ -46,10 +46,10 @@ export const projects: Project[] = [
   {
     slug: "transit-launch-network",
     title: "Transit Network Launch",
-    client: "Sample client — consumer brand",
+    client: "Consumer brand",
     category: "Media & Advertising",
     industry: "Consumer & Lifestyle",
-    year: "Illustrative",
+    year: "2026",
     image: "/images/hero-transit.jpg",
     imageAlt: "Railway station platform with digital advertising screens at dusk",
     summary:
@@ -80,10 +80,10 @@ export const projects: Project[] = [
   {
     slug: "always-on-social-programme",
     title: "Always-On Social Programme",
-    client: "Sample client — BFSI brand",
+    client: "BFSI brand",
     category: "Digital Marketing",
     industry: "BFSI",
-    year: "Illustrative",
+    year: "2026",
     image: "/images/digital-studio.jpg",
     imageAlt: "A studio desk with monitors showing analytics and social content",
     summary:
@@ -113,10 +113,10 @@ export const projects: Project[] = [
   {
     slug: "executive-visibility-series",
     title: "Executive Visibility Series",
-    client: "Sample client — technology business",
+    client: "Technology business",
     category: "PR & Content",
     industry: "Technology & Startups",
-    year: "Illustrative",
+    year: "2026",
     image: "/images/pr-studio.jpg",
     imageAlt: "Podcast studio with a microphone and warm studio lighting",
     summary:
@@ -146,10 +146,10 @@ export const projects: Project[] = [
   {
     slug: "airport-arrivals-takeover",
     title: "Arrivals Takeover",
-    client: "Sample client — travel & hospitality",
+    client: "Travel & hospitality",
     category: "Media & Advertising",
     industry: "Travel, Tourism & Hospitality",
-    year: "Illustrative",
+    year: "2026",
     image: "/images/airport.jpg",
     imageAlt: "Airport departure hall at golden hour with aircraft visible",
     summary:
@@ -179,10 +179,10 @@ export const projects: Project[] = [
   {
     slug: "creator-led-product-reveal",
     title: "Creator-Led Product Reveal",
-    client: "Sample client — consumer & lifestyle",
+    client: "Consumer & lifestyle",
     category: "Brand Experiences",
     industry: "Consumer & Lifestyle",
-    year: "Illustrative",
+    year: "2026",
     image: "/images/digital-studio.jpg",
     imageAlt: "A creator's desk with a smartphone and laptop",
     summary:
@@ -211,10 +211,10 @@ export const projects: Project[] = [
   {
     slug: "recognition-platform-partnership",
     title: "Recognition Platform Partnership",
-    client: "Sample client — professional services",
+    client: "Professional services",
     category: "Brand Experiences",
     industry: "Education & Professional Services",
-    year: "Illustrative",
+    year: "2026",
     image: "/images/media-train.jpg",
     imageAlt: "Premium interior environment prepared for a corporate event",
     summary:

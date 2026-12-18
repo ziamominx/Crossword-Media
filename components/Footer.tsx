@@ -50,18 +50,6 @@ export function Footer() {
                 ))}
               </ul>
             ) : null}
-            <div className="mt-7 border-t border-white/10 pt-5">
-              <Image
-                src={trackTrend.logo.src}
-                alt={trackTrend.logo.alt}
-                width={trackTrend.logo.width}
-                height={trackTrend.logo.height}
-                className="h-11 w-auto"
-              />
-              <p className="mt-3 text-[0.75rem] leading-relaxed text-white/45">
-                Our railway magazine, on Vande Bharat &amp; Shatabdi Express.
-              </p>
-            </div>
           </div>
 
           <div className="md:col-span-2">
@@ -113,6 +101,13 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
+            <Image
+              src={trackTrend.logo.src}
+              alt={trackTrend.logo.alt}
+              width={trackTrend.logo.width}
+              height={trackTrend.logo.height}
+              className="mb-7 h-11 w-auto"
+            />
             <h2 className="font-display text-[0.68rem] uppercase tracking-[0.24em] text-white/40">
               Contact
             </h2>

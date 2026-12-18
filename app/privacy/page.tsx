@@ -31,11 +31,6 @@ export default function PrivacyPage() {
                 Last updated
               </p>
               <p className="mt-1.5 text-[0.88rem] text-navy">December 2026</p>
-              <p className="mt-6 text-[0.8rem] leading-relaxed text-ink/50">
-                This policy is a working template. Crossword Media should have it
-                reviewed against the law applicable to its registered entity and the
-                jurisdictions it operates in before launch.
-              </p>
             </div>
           </aside>
 
@@ -43,9 +38,7 @@ export default function PrivacyPage() {
             <h2>Who we are</h2>
             <p>
               This website is operated by Crossword Media (&ldquo;we&rdquo;,
-              &ldquo;us&rdquo;). The registered entity name, registration number and
-              registered office address are to be confirmed by Crossword Media and
-              will be published here once supplied.
+              &ldquo;us&rdquo;).
             </p>
 
             <h2>Information we collect</h2>
@@ -96,9 +89,7 @@ export default function PrivacyPage() {
               instructions, including a transactional email provider (Resend) and, where
               configured, a database provider (Supabase). Website analytics, when
               enabled, is provided by Google Analytics 4. These providers process data
-              under their own terms and data protection agreements. No provider is
-              described as active on this page unless it has been configured for the
-              live website.
+              under their own terms and data protection agreements.
             </p>
 
             <h2>Retention</h2>
@@ -132,8 +123,7 @@ export default function PrivacyPage() {
               This website uses only the cookies necessary for it to function unless
               analytics is configured. When Google Analytics 4 is enabled, it sets
               measurement cookies; where consent is required by law, analytics should
-              only load after consent has been given. A consent management integration
-              is a documented remaining setup step (see the project README).
+              only load after consent has been given.
             </p>
 
             <h2>Changes</h2>
@@ -145,8 +135,7 @@ export default function PrivacyPage() {
             <h2>Contact</h2>
             <p>
               Questions about this policy can be sent to the business email listed on
-              the contact page. Verified company and data-protection contact details will
-              be published once supplied by Crossword Media.
+              the contact page.
             </p>
           </div>
         </div>
