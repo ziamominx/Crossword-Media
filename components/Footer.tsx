@@ -116,14 +116,14 @@ export function Footer() {
             {contactConfigured.email ? (
               <a
                 href={`mailto:${site.email}`}
-                className="mt-1 block text-[0.85rem] text-white/70 transition-colors hover:text-white"
+                className="mt-1 block text-[0.85rem] text-white/70 transition-colors hover:text-brand-yellow"
               >
                 {site.email}
               </a>
             ) : (
               <Link
                 href="/contact#enquiry"
-                className="mt-1 block text-[0.85rem] text-white/70 transition-colors hover:text-white"
+                className="mt-1 block text-[0.85rem] text-white/70 transition-colors hover:text-brand-yellow"
               >
                 Send us an enquiry
               </Link>
@@ -136,7 +136,7 @@ export function Footer() {
               <p className="text-[0.92rem] font-semibold text-white">{site.team.name}</p>
               <a
                 href={`mailto:${site.team.email}`}
-                className="mt-1 block text-[0.85rem] text-white/70 transition-colors hover:text-white"
+                className="mt-1 block text-[0.85rem] text-white/70 transition-colors hover:text-brand-yellow"
               >
                 {site.team.email}
               </a>
@@ -145,7 +145,7 @@ export function Footer() {
                   <li>
                     <a
                       href={`tel:${site.phone.replace(/\s/g, "")}`}
-                      className="transition-colors hover:text-white"
+                      className="transition-colors hover:text-brand-yellow"
                     >
                       {site.phone}
                     </a>
@@ -157,7 +157,7 @@ export function Footer() {
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition-colors hover:text-white"
+                      className="transition-colors hover:text-brand-yellow"
                     >
                       WhatsApp business line
                     </a>
