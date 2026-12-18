@@ -66,7 +66,7 @@ export function VisualHero() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_18%,rgba(245,185,0,0.10),transparent_55%)]" />
 
       {/* Copy sits on the same shell margins as every other section */}
-      <div className="shell relative z-10 flex flex-col justify-center pb-10 pt-[104px] sm:pt-[116px] lg:min-h-[566px] lg:pb-20 lg:pt-24">
+      <div className="shell relative z-10 flex flex-col justify-center pb-10 pt-[104px] sm:pt-[116px] lg:min-h-[max(480px,calc(100svh-210px))] lg:pb-20 lg:pt-24">
         <div className="lg:max-w-[600px]">
           <Reveal>
             <h1 className="font-logo text-[clamp(2.3rem,3.95vw,3.9rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-white">
